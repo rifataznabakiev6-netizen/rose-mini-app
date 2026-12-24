@@ -1,161 +1,114 @@
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>For You 🌹</title>
-
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Для тебя</title>
+<meta name="claude:search" content="Анимация розового цветка из слов «для тебя»: бутон раскрывается, вращается и рассыпается. Внизу окно с прокручивающимся кодом.">
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(ellipse at center, #29101e, #090509 75%);
-  color: white;
-  font-family: Georgia, serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.container {
-  text-align: center;
-  width: 100%;
-  padding: 20px;
-}
-
-h1 {
-  font-size: 27px;
-  font-weight: normal;
-  letter-spacing: 3px;
-  color: #ffd6e5;
-  animation: appear 3s ease both;
-}
-
-svg {
-  width: min(90vw, 390px);
-  height: 440px;
-  overflow: visible;
-}
-
-.petals {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: bloom 3s ease-out both;
-}
-
-.petal {
-  fill: url(#rose);
-  stroke: #ff8bad;
-  stroke-width: 1.2;
-}
-
-.stem {
-  fill: none;
-  stroke: #43894f;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
-  animation: grow 3s 1s ease forwards;
-}
-
-.leaf {
-  fill: #347c47;
-  stroke: #65a76d;
-  stroke-width: 1.5;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: leaf 2s 2s ease-out both;
-}
-
-.glow {
-  fill: #ffb4cf;
-  filter: url(#glow);
-}
-
-.caption {
-  color: #f6c5d5;
-  font-size: 18px;
-  letter-spacing: 2px;
-  margin-top: 5px;
-  animation: appear 4s 2s both;
-}
-
-@keyframes bloom {
-  from { transform: scale(.05) rotate(-20deg); opacity: 0; }
-  to { transform: scale(1) rotate(0); opacity: 1; }
-}
-
-@keyframes grow {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes leaf {
-  from { transform: scale(0); }
-  to { transform: scale(1); }
-}
-
-@keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-</style>
-</head>
-
-<body>
-<div class="container">
-
-<h1>For someone special</h1>
-
-<svg viewBox="0 0 400 440">
-<defs>
-  <radialGradient id="rose">
-    <stop offset="0%" stop-color="#ffb5cf"/>
-    <stop offset="55%" stop-color="#ed477c"/>
-    <stop offset="100%" stop-color="#86133e"/>
-  </radialGradient>
-  <filter id="glow">
-    <feGaussianBlur stdDeviation="5"/>
-  </filter>
-</defs>
-
-<!-- Свечение -->
-<circle class="glow" cx="200" cy="145" r="65" opacity=".35"/>
-
-<!-- Стебель -->
-<path class="stem" d="M200 175 Q190 270 205 385"/>
-
-<!-- Листья -->
-<path class="leaf" d="M198 285 Q130 225 105 270 Q145 310 198 285"/>
-<path class="leaf" d="M202 330 Q270 270 295 315 Q255 350 202 330"/>
-
-<!-- Роза -->
-<g class="petals">
-  <path class="petal" d="M200 170 C115 160 110 75 165 65 C210 55 240 110 200 170"/>
-  <path class="petal" d="M200 170 C270 145 300 65 250 45 C205 25 175 95 200 170"/>
-  <path class="petal" d="M200 170 C120 130 145 30 200 40 C255 30 280 125 200 170"/>
-  <path class="petal" d="M200 170 C85 190 75 105 125 75 C165 50 205 105 200 170"/>
-  <path class="petal" d="M200 170 C315 190 325 105 275 75 C235 50 195 105 200 170"/>
-  <path class="petal" d="M200 165 C155 150 155 105 185 95 C220 85 240 125 200 165"/>
-  <path class="petal" d="M200 165 C180 145 190 115 210 115 C235 115 230 150 200 165"/>
-</g>
-
-<circle cx="200" cy="155" r="9" fill="#ffb3cc"/>
-</svg>
-
-<div class="caption">A little flower for you ♡</div>
-
-</div>
-
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+canvas{flex:1;min-height:0;width:100%}
+#win{margin:0 12px 12px;background:#0d1013;border:1px solid #22262b;border-radius:14px;font:12px/18px ui-monospace,Menlo,monospace;color:#c9d1d9}
+header{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid #1c2025;color:#6b7280}
+i{width:10px;height:10px;border-radius:50%;background:#ff5f57;margin-top:4px}
+i+i{background:#febc2e}i+i+i{background:#28c840;margin-right:6px}
+#box{height:104px;overflow:hidden;margin:4px 0}
+#code div{white-space:pre;height:18px}
+b{color:#4b5563;font-weight:400;display:inline-block;width:34px;text-align:right;margin-right:12px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="win"><header><i></i><i></i><i></i>bloom.py — main()</header><div id="box"><div id="code"></div></div></div>
 <script>
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
-</script>
-</body>
-</html>
+const SRC=`import math
+
+WORD = "для тебя "
+LAYERS = [(3, .30), (4, .42), (5, .55), (5, .67), (6, .80)]
+
+def petal(layer, i, u, v, bloom):
+    k, length = LAYERS[layer]
+    phi = 2 * math.pi * i / k + layer * 0.07
+    tilt = mix(0.06, 0.30 + layer * 0.21, ease(bloom))
+    a = tilt + curl(layer, bloom) * u * u
+    width = length * math.sin(math.pi * u) ** 0.75
+    return rotate(phi, along(u * length, a), v * width)
+
+def shade(normal, light=(-0.45, -0.70, 0.55)):
+    diffuse = max(0.0, dot(normal, light))
+    rim = (1 - abs(normal.y)) ** 2 * 0.35
+    return 0.10 + 0.78 * diffuse + rim
+
+def render(screen, t):
+    bloom = ease((t - 0.7) / 4.3)`.split('\n');
+const code=document.getElementById('code');
+SRC.forEach((s,n)=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=n+1;d.append(b,s);code.append(d)});
+
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const WORD="для тебя ",LAYERS=[[3,.30],[4,.42],[5,.55],[5,.67],[6,.80]],CW=5,CH=7;
+let W,H,dpr;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+addEventListener('resize',size);size();
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+
+function point(l,i,u,v,bl,yaw){
+  const [k,len]=LAYERS[l],phi=6.2832*i/k+l*.77+yaw;
+  const tilt=.06+(.30+l*.21-.06)*bl, curl=(l<2?-.5:.55)*bl-.2*(1-bl);
+  let r=0,h=0;const N=8;
+  for(let s=0;s<N;s++){const q=u*(s+.5)/N,a=tilt+curl*q*q;r+=Math.sin(a)*len*u/N;h+=Math.cos(a)*len*u/N}
+  const w=v*len*.85*Math.pow(Math.sin(Math.PI*Math.min(.94,u)),.6);
+  r-=v*v*len*.14*Math.sin(Math.PI*u);
+  return [r*Math.cos(phi)-w*Math.sin(phi), h+Math.abs(v)*w*v*.25, r*Math.sin(phi)+w*Math.cos(phi)];
+}
+const VIEW=.95,C=Math.cos(VIEW),S=Math.sin(VIEW);
+const view=p=>[p[0], p[1]*S-p[2]*C, p[1]*C+p[2]*S];
+
+function build(t){
+  const cells=new Map(),bl=ease((t-.7)/4.3),sc=Math.min(W,H*1.1)*.5*(.55+.45*bl),yaw=t*.45;
+  for(let l=0;l<5;l++)for(let i=0;i<LAYERS[l][0];i++)
+  for(let a=1;a<=34;a++)for(let b=-14;b<=14;b++){
+    const u=a/34,v=b/28,p=view(point(l,i,u,v,bl,yaw));
+    const x=Math.round((W/2+p[0]*sc)/CW),y=Math.round((H*.62-p[1]*sc)/CH),key=x+','+y;
+    const old=cells.get(key);
+    if(old&&old.z>=p[2])continue;
+    const p1=view(point(l,i,u+.02,v,bl,yaw)),p2=view(point(l,i,u,v+.02,bl,yaw));
+    const e=p1.map((q,j)=>q-p[j]),f=p2.map((q,j)=>q-p[j]);
+    let n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]];
+    const m=(Math.hypot(...n)||1)*(n[2]<0?-1:1);n=n.map(q=>q/m);
+    let s=.08+.7*Math.max(0,-.45*n[0]+.7*n[1]+.55*n[2])+(1-Math.abs(n[1]))**2*.3;
+    s*=.45+.55*u;
+    if(u>.93||Math.abs(v)>.46)s+=.2;
+    cells.set(key,{x:x*CW,y:y*CH,z:p[2],s:clamp(s),ch:WORD[(x+y*3)%WORD.length]});
+  }
+  return [...cells.values()];
+}
+const color=s=>s<.6?`rgb(${60+s*325|0},${s*30|0},${30+s*140|0})`:`rgb(255,${30+(s-.6)*560|0},${115+(s-.6)*350|0})`;
+
+let start=null,dust=null,last=0;
+function frame(now){
+  start??=now;
+  const t=(now-start)/1000%15,dt=Math.min(.05,(now-last)/1000);last=now;
+  let list;
+  if(t<10.6){dust=null;list=build(t)}
+  else{
+    dust??=build(10.6).map(p=>({...p,vx:0,a:1,ph:Math.random()*6.28,d:Math.random()*1.2+(W-p.x)/W}));
+    for(const p of dust){
+      if(t-10.6<p.d)continue;
+      p.vx+=60*dt;p.x+=p.vx*dt;p.y+=Math.sin(t*3+p.ph)*18*dt;p.a=Math.max(0,p.a-dt/1.7);
+    }
+    list=dust;
+  }
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  g.font='bold 8px ui-monospace,Menlo,monospace';g.textAlign='center';
+  for(const p of list){
+    g.globalAlpha=p.a??1;
+    g.fillStyle=color(p.s);g.fillText(p.ch,p.x,p.y);
+  }
+  g.globalCompositeOperation='lighter';g.globalAlpha=.45;g.filter='blur(5px)';
+  g.drawImage(cv,0,0,W,H);
+  g.filter='none';g.globalCompositeOperation='source-over';g.globalAlpha=1;
+  if(t<10){g.fillStyle='#ffe27a';g.beginPath();g.arc(W/2,H*.62-Math.min(W,H*1.1)*.5*.1*S,2.5*ease(t-2),0,7);g.fill()}
+  code.style.transform=`translateY(${-Math.min(t/12,1)*(SRC.length*18-104)}px)`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>
