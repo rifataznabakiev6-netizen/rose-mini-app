@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Для тебя</title>
+<title>Для Леры</title>
 <meta name="claude:search" content="Анимация розового цветка из слов «для тебя»: бутон раскрывается, вращается и рассыпается. Внизу окно с прокручивающимся кодом.">
 <style>
 :root{color-scheme:dark}
@@ -22,7 +22,7 @@ b{color:#4b5563;font-weight:400;display:inline-block;width:34px;text-align:right
 <script>
 const SRC=`import math
 
-WORD = "для тебя "
+WORD = "Лера, для тебя "
 LAYERS = [(3, .30), (4, .42), (5, .55), (5, .67), (6, .80)]
 
 def petal(layer, i, u, v, bloom):
@@ -44,7 +44,7 @@ const code=document.getElementById('code');
 SRC.forEach((s,n)=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=n+1;d.append(b,s);code.append(d)});
 
 const cv=document.getElementById('c'),g=cv.getContext('2d');
-const WORD="для тебя ",LAYERS=[[3,.30],[4,.42],[5,.55],[5,.67],[6,.80]],CW=5,CH=7;
+const WORD="Лера, для тебя ",LAYERS=[[3,.30],[4,.42],[5,.55],[5,.67],[6,.80]],CW=5,CH=7;
 let W,H,dpr;
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
 addEventListener('resize',size);size();
