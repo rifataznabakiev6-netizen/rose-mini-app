@@ -32,7 +32,7 @@ function frame(now){
   for(const s of snow){g.globalAlpha=.7;g.beginPath();g.arc((s.x*W+Math.sin(t+s.p)*15),((s.y+t*s.s)%1)*H,1.6,0,7);g.fill()}
   g.globalAlpha=Math.max(0,Math.min(1,t-4));
   const f=Math.min(30,W/13);g.font=`bold ${f}px sans-serif`;
-  g.fillText('С Новым годом, Лера!',W/2,H*.83);
+  g.fillText('С Новым годом!',W/2,H*.83);
   g.font=`${f*.55}px sans-serif`;
   g.fillText('Пусть 2027 год будет тёплым',W/2,H*.83+f*1.3);
   g.fillText('и счастливым ✨',W/2,H*.83+f*2.1);
