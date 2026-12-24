@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>For You 🌹</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #29101e, #090509 75%);
+  color: white;
+  font-family: Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 27px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  color: #ffd6e5;
+  animation: appear 3s ease both;
+}
+
+svg {
+  width: min(90vw, 390px);
+  height: 440px;
+  overflow: visible;
+}
+
+.petals {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloom 3s ease-out both;
+}
+
+.petal {
+  fill: url(#rose);
+  stroke: #ff8bad;
+  stroke-width: 1.2;
+}
+
+.stem {
+  fill: none;
+  stroke: #43894f;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: grow 3s 1s ease forwards;
+}
+
+.leaf {
+  fill: #347c47;
+  stroke: #65a76d;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leaf 2s 2s ease-out both;
+}
+
+.glow {
+  fill: #ffb4cf;
+  filter: url(#glow);
+}
+
+.caption {
+  color: #f6c5d5;
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+  animation: appear 4s 2s both;
+}
+
+@keyframes bloom {
+  from { transform: scale(.05) rotate(-20deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes grow {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes leaf {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>For someone special</h1>
+
+<svg viewBox="0 0 400 440">
+<defs>
+  <radialGradient id="rose">
+    <stop offset="0%" stop-color="#ffb5cf"/>
+    <stop offset="55%" stop-color="#ed477c"/>
+    <stop offset="100%" stop-color="#86133e"/>
+  </radialGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+</defs>
+
+<!-- Свечение -->
+<circle class="glow" cx="200" cy="145" r="65" opacity=".35"/>
+
+<!-- Стебель -->
+<path class="stem" d="M200 175 Q190 270 205 385"/>
+
+<!-- Листья -->
+<path class="leaf" d="M198 285 Q130 225 105 270 Q145 310 198 285"/>
+<path class="leaf" d="M202 330 Q270 270 295 315 Q255 350 202 330"/>
+
+<!-- Роза -->
+<g class="petals">
+  <path class="petal" d="M200 170 C115 160 110 75 165 65 C210 55 240 110 200 170"/>
+  <path class="petal" d="M200 170 C270 145 300 65 250 45 C205 25 175 95 200 170"/>
+  <path class="petal" d="M200 170 C120 130 145 30 200 40 C255 30 280 125 200 170"/>
+  <path class="petal" d="M200 170 C85 190 75 105 125 75 C165 50 205 105 200 170"/>
+  <path class="petal" d="M200 170 C315 190 325 105 275 75 C235 50 195 105 200 170"/>
+  <path class="petal" d="M200 165 C155 150 155 105 185 95 C220 85 240 125 200 165"/>
+  <path class="petal" d="M200 165 C180 145 190 115 210 115 C235 115 230 150 200 165"/>
+</g>
+
+<circle cx="200" cy="155" r="9" fill="#ffb3cc"/>
+</svg>
+
+<div class="caption">A little flower for you ♡</div>
+
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+</script>
+</body>
+</html>
