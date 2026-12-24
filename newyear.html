@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>С Новым годом, Лера</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{width:100%;height:100%;display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),WORD='Лера, с Новым годом ';
+let W,H,d;
+function size(){d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d}
+addEventListener('resize',size);size();
+const tree=[];
+for(let i=0,k=0;i<2600;i++){
+  const h=Math.random(),tier=(h*5)%1,r=(1-h)*.75+(1-tier)*.16*(1-h*.5);
+  tree.push({h,r:r*(.55+.45*Math.sqrt(Math.random())),a:Math.random()*6.283,
+    ch:WORD[k++%WORD.length],light:Math.random()<.06,hue:[0,45,200,320][i%4]});
+}
+const snow=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),s:.03+Math.random()*.07,p:Math.random()*7}));
+let start;
+function frame(now){
+  start??=now;const t=(now-start)/1000,grow=Math.min(1,t/4);
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+  const th=Math.min(H*.58,W*1.35),base=H*.75;
+  g.textAlign='center';g.font='bold 9px monospace';
+  const pts=tree.filter(p=>p.h<=grow).map(p=>{const a=p.a+t*.6;return{p,z:Math.sin(a)*p.r,x:W/2+Math.cos(a)*p.r*th*.55,y:base-p.h*th+Math.sin(a)*p.r*th*.1}}).sort((a,b)=>a.z-b.z);
+  for(const {p,x,y,z} of pts){
+    const l=Math.max(18,Math.min(65,38+z*45));
+    g.fillStyle=p.light?`hsl(${p.hue} 100% ${60+25*Math.sin(t*4+p.a*5)}%)`:`hsl(140 70% ${l}%)`;
+    if(p.light){g.beginPath();g.arc(x,y,3,0,7);g.fill()}else g.fillText(p.ch,x,y);
+  }
+  if(grow===1){g.fillStyle='#ffd84a';g.font='34px serif';g.shadowColor='#ffd84a';g.shadowBlur=20;g.fillText('★',W/2,base-th);g.shadowBlur=0}
+  g.fillStyle='#fff';
+  for(const s of snow){g.globalAlpha=.7;g.beginPath();g.arc((s.x*W+Math.sin(t+s.p)*15),((s.y+t*s.s)%1)*H,1.6,0,7);g.fill()}
+  g.globalAlpha=Math.max(0,Math.min(1,t-4));
+  const f=Math.min(30,W/13);g.font=`bold ${f}px sans-serif`;
+  g.fillText('С Новым годом, Лера!',W/2,H*.83);
+  g.font=`${f*.55}px sans-serif`;
+  g.fillText('Пусть 2027 год будет тёплым',W/2,H*.83+f*1.3);
+  g.fillText('и счастливым ✨',W/2,H*.83+f*2.1);
+  g.globalAlpha=1;requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>
